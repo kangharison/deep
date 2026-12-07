@@ -6,6 +6,18 @@
 - 비교 대상: [[bam/README]] (BaM, ASPLOS'23), [[gids/README]]
 - 코드 규모: C/C++/CUDA 약 4,300줄 (BaM의 수십 분의 1). 커널 모듈 1개 + CUDA 라이브러리 + Ascend 라이브러리 + 예제.
 
+### 코드 레벨 상세 문서
+
+| # | 문서 | 내용 |
+|---|---|---|
+| 01 | [[01-target-kernel-module]] | 타겟 커널 모듈: NVMe 컨트롤러 리셋/admin 큐/Identify/I/O 큐 생성, HBM(DMA-BUF), ioctl, STOP 순서. 리눅스 nvme 드라이버와 비교 |
+| 02 | [[02-target-rdma-regions]] | 5개 FRWR MR, `dma_map_resource`로 SSD doorbell 4B를 RDMA에 노출, RC QP connect, URMA 변형 |
+| 03 | [[03-cuda-host-setup]] | DOCA verbs QP/CQ, `map_gpu`(UAR를 `cudaHostRegisterIoMemory`), `DeviceLink` 필드 전체, 에러 모델 |
+| 04 | [[04-issue-path]] | `issue` 커널 → `submit_wave` → `publish_nvme_sq`: SQE 조립, ordering READ + FENCE, mlx5 WQE/SGL 작성 |
+| 05 | [[05-finish-path]] | `finish` 커널: CQ 스냅샷, warp ballot CQE 판정, Fused vs Pipelined, CQ doorbell 지연 회수 |
+| 06 | [[06-ascend-backend]] | 같은 프로토콜의 AIV+UDMA 구현, Transport 템플릿 분리 |
+| 07 | [[07-bam-code-comparison]] | BaM `nvm_parallel_queue.h`/`page_cache.h`와 함수 단위 대조 |
+
 ---
 
 ## 1. 한 줄 요약
@@ -56,7 +68,7 @@ end-to-end로는 Janus 대비 출력 throughput 1.5–1.8×, TPOT 48–52% 감�
  │        │ WQE 작성 + NIC doorbell (GPU SM이 직접 MMIO)    │            │        sq   : DRAM(coherent) 또는 target GPU HBM   │
  │        ▼                                                │            │        cq   : 〃 (remote READ only)                │
  │  ┌──────────┐  DOCA GPUNetIO                            │  RoCEv2 RC │        data : 4KiB staging 슬롯 × depth           │
- │  │ RNIC(mlx5)│◀────── QP/CQ 버퍼가 GPU 메모리에 있음 ───┼───────────▶│        sqdb : BAR0 doorbell 4B (dma_map_resource) │
+ │  │ RNIC(mlx5)│◀── NIC SQ/CQ는 호스트 DRAM(GPU가 매핑) ──┼───────────▶│        sqdb : BAR0 doorbell 4B (dma_map_resource) │
  │  └──────────┘                                           │            │        cqdb : BAR0 doorbell 4B                     │
  │        ▲  payload: GPU HBM ↔ (GPUDirect RDMA)           │            │                  ┌──────────┐                       │
  │  HBM: LocalStorage{SQ staging, CQ snapshot, db값}       │            │  RNIC ──P2P──▶   │ NVMe SSD │ ──DMA──▶ staging 슬롯  │
@@ -215,8 +227,8 @@ HBM 모드(`hbm=1`): `target_hbm`이 스토리지 노드 GPU에 `cuMemAlloc` →
 | NVMe 큐 위치 | GPU HBM (nvidia_p2p로 SSD에 노출) | 원격 노드 DRAM 또는 원격 GPU HBM |
 | 데이터 경로 | SSD → GPU HBM 직접 P2P DMA (1 hop) | SSD → 원격 staging → RDMA READ → 서빙 GPU HBM (**2 hop, bounce buffer**) |
 | 큐 공유 모델 | 수많은 GPU 스레드가 한 SQ를 공유, **티켓 기반 lock-free** 슬롯 할당(atomic) | **link(큐 1쌍)당 warp 1개 독점**. 큐 내부 경쟁 없음 → atomic 거의 없음 (seen 비트맵 atomicOr 정도) |
-| 제출/완료 | **동기**: 스레드가 넣고 CQ spin, 완료될 때까지 SM 점유 | **비동기 2단계**: issue 커널 반환 → 연산 진행 → finish 커널 |
-| 배치 단위 | 스레드당 1 명령, doorbell은 여러 스레드가 합쳐 갱신 | wave 단위(≤depth-1)로 doorbell 1번 |
+| 제출/완료 | **동기**: 스레드가 넣고 CQ spin, 완료될 때까지 SM 점유 (`access_data_async`/`poll_async`로 제출·폴링 분리는 가능하나 같은 커널 안에서만) | **비동기 2단계**: issue 커널 반환 → 연산 진행 → finish 커널 |
+| 배치 단위 | 스레드당 1 명령, doorbell은 `tail_lock` 잡은 스레드가 여러 스레드 몫을 모아 갱신 | wave 단위(≤depth-1)로 doorbell 1번 |
 | CQ 처리 | 스레드가 자기 CID 위치 폴링, CQ head는 협력적으로 전진 | warp가 CQ 스냅샷을 통째로 RDMA READ, 32 lane ballot로 phase prefix 판정 |
 | 캐시 | `page_cache.h` (GPU SW 캐시, 클럭 교체, 2천여 줄) | **라이브러리에 없음**. 캐시는 상위 서빙 엔진(논문의 cache planner, exact-LRU HBM 풀)의 몫 |
 | 사용자 API | `bam::array<T>[i]` — 투명한 배열 접근 | `IoBatch{link, requests, results}` — 명시적 4KiB 블록 배치 |
@@ -306,8 +318,9 @@ target이 **같은 호스트의 CPU URMA 엔드포인트**(원격 아님), 데�
 
 ## 9. 다음 분석 거리
 
-- [ ] `host.cc` 전체: DOCA verbs QP 메모리를 GPU에 두는 방식(`external_datapath_en`, umem), `map_gpu()` 레퍼런스 카운팅
+- [x] `host.cc` 전체: DOCA verbs external datapath, `map_gpu()` 레퍼런스 카운팅 → [[03-cuda-host-setup]]
 - [ ] RNIC→SSD BAR P2P가 실제로 어느 PCIe 스위치를 지나는지, ACS/IOMMU 설정 요구 — QEMU로 재현 가능한지 ([[kernel/]] 문서와 연결)
-- [ ] `consume_cq`의 phase prefix 판정과 BaM `cq_poll` 비교를 라인 단위로
+- [x] `consume_cq`의 phase prefix 판정과 BaM `cq_poll` 비교를 라인 단위로 → [[05-finish-path]], [[07-bam-code-comparison]]
+- [ ] DOCA GPUNetIO `doca_gpu_dev_verbs_submit<GPU_SM_DB>` 내부(DBREC/UAR 순서)를 DOCA 헤더에서 직접 확인 — 현재 문서는 일반적인 mlx5 동작 기준 설명
 - [ ] 논문 §5–6 (lookahead selection, cache planner) 정리 → `deep/papers/gpu-ssd/I-gpu-initiated/` 로
 - [ ] 주석 작업 (company/CLAUDE.md 기준) — 대상 파일 우선순위: batch.cuh > rdma.cuh > mflashkv_target.c > transport_verbs.h > cuda_link.hpp
