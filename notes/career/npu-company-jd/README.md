@@ -6,6 +6,7 @@
 - **원칙**: 각 회사 파일의 JD 본문은 번역·요약 없이 원문 그대로. 회사별로 여러 공고에 글자 그대로 반복되는 섹션(회사 소개·복리후생·전형 절차)만 각 파일 §1에 한 번 수록.
 - **추출 방식**: 공식 채용 페이지의 데이터 소스(Greenhouse 공개 API, greetinghr 페이지의 Next.js 데이터, flex 공개 API, 자체 사이트 HTML)를 스크립트로 직접 읽어 변환. 원티드·링크드인은 공식 페이지를 읽지 못한 보스반도체에만 보조로 사용.
 - **종합 문서**: 회사별이 아니라 스택 레이어별(서빙 → 컴파일러 → 런타임 → 통신 → 드라이버 → 펌웨어 → HW)로 공통 요구사항과 대비 방법을 묶은 정리는 [[common-stack-requirements]].
+- **빅테크 비교**: Amazon·NVIDIA·Google·Microsoft·Apple·OpenAI·SpaceX·xAI의 같은 스택 레이어 JD와 한국 NPU 요구사항 비교는 [[bigtech-jd/README]] (Meta·Tesla는 접근 제한으로 확인 못 함).
 
 ## 1. 대상 회사와 출처
 
