@@ -219,7 +219,6 @@ Seminar / Etc       ← Data Analysis · Job Description · Trend는 Etc로 합�
 | 시리즈 | 계획 | 작성 | 발행 |
 |---|---|---|---|
 | 블로그 정비 (비공개 처리·카테고리·About) | 1 | 0 | 0 |
-
 | [Linux Boot] | 8 | 0 | 0 |
 | [Linux Kernel] | 8 | 0 | 0 |
 | [SPDK] | 6 | 0 | 0 |
