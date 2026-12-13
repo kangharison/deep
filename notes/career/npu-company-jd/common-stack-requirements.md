@@ -3,7 +3,7 @@
 - 작성일: 2026-12-13
 - 근거: 이 폴더에 추출해 둔 11개사 공개 채용공고 297건 원문([[README]], [[furiosaai]], [[rebellions]], [[deepx]], [[mobilint]], [[hyperaccel]], [[mangoboost]], [[panmnesia]], [[xcena]], [[dnotitia]], [[openedges]], [[bos-semiconductors]])
 - 목적: 회사별이 아니라 **스택 레이어별로 공통 요구사항을 묶어**, 한 번 준비하면 여러 회사 지원에 그대로 쓸 수 있는 대비 목록을 만든다.
-- 관련: [[tistory-career-roadmap]]
+- 관련: [[tistory-career-roadmap]], 국내외(빅테크 8개사) 36개 세부 레이어 비교는 [[stack-layers-kr-vs-bigtech]]
 
 ## 0. 읽는 법
 
