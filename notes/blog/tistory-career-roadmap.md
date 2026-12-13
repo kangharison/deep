@@ -220,14 +220,14 @@ Seminar / Etc       ← Data Analysis · Job Description · Trend는 Etc로 합�
 |---|---|---|---|
 | 블로그 정비 (비공개 처리·카테고리·About) | 1 | 0 | 0 |
 
-글별 자료 묶음: `notes/blog/posts/` — [QEMU] 1 → [[qemu-01-my-lab]] (자료 준비 완료, 본문 미작성)
-
 | [Linux Boot] | 8 | 0 | 0 |
 | [Linux Kernel] | 8 | 0 | 0 |
 | [SPDK] | 6 | 0 | 0 |
 | [QEMU] | 6 | 0 (자료 1) | 0 |
 | [Hypervisor] | 7 | 0 | 0 |
 | [Dev Log] | 6 | 0 | 0 |
+
+글별 자료 묶음: `notes/blog/posts/` — [QEMU] 1 → [[qemu-01-my-lab]] (자료 준비 완료, 본문 미작성)
 
 ## 6. 권장 순서 (처음 6주)
 
