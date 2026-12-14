@@ -88,6 +88,7 @@ Claude Desktop은 Anthropic의 비공개 소프트웨어라 앱 번들 디컴파
 ## 6. 읽는 순서 추천
 
 0. [[ade-fundamentals]] — 먼저 공통 골격(3계층 모델, ADE가 하는 7가지 일, 한 작업의 전체 수명)을 잡는다.
+   - 이어서 [[ade-comparison-and-inhouse-guide]] — 축별 공통점·차이점, 사내 ADE를 만들 때 구성요소별로 참조할 코드와 라이선스·Agent SDK 조건.
 1. [[herdr]] — 가장 작고 OS 개념(PTY, setsid, `TIOCSCTTY`, `/proc` tpgid, `SCM_RIGHTS` fd 전달) 중심이라, 커널 공부와 바로 이어진다.
 2. [[paseo]] — 외부 에이전트 구동 프로토콜(Agent SDK·app-server·ACP)과 E2EE 릴레이 구조가 가장 깔끔하다.
 3. [[nanobot]] → [[hermes-agent]] → [[openclaw]] — 자체 LLM 루프 3종. 작은 것부터 큰 것 순.
