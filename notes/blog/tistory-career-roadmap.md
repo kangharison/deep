@@ -122,7 +122,7 @@
 | D5 | nvme-pcie-tracer: PCIe/NVMe 트레이서 | 진행 중 | `deep/projects/nvme-pcie-tracer` |
 | D6 | nvmeval: 커스텀 NVMe 드라이버 검증 플랫폼 설계 | 설계 v0.5 | `deep/analysis/ssd-validation/nvme-verif-platform-design.md` |
 
-D1·D2는 **upstream(qemu-devel) 패치 제출**까지 가면 이력서에 가장 강한 한 줄이 된다. 블로그 글은 "왜 필요했나 → 스펙 근거 → 구현 → 검증 로그 → 메일링리스트 반응" 순으로 쓴다.
+D1·D2는 **upstream(qemu-devel) 패치 제출**까지 가면 이력서에 가장 강한 한 줄이 된다. 단, QEMU는 AI가 생성한 코드를 받지 않으므로(`qemu-debug/qemu-11.1.2/docs/devel/code-provenance.rst:288`) 지금의 D1·D2 커밋(Claude 공동 작성)은 그대로 낼 수 없다. 직접 다시 구현해서 낸다 — [[daily-log]] 참고 (2026-12-15 추가). 블로그 글은 "왜 필요했나 → 스펙 근거 → 구현 → 검증 로그 → 메일링리스트 반응" 순으로 쓴다.
 
 ### 2.7 나중에 붙일 시리즈 (강의 노트 완료 후)
 
