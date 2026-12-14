@@ -3,6 +3,7 @@
 - 작성: 2026-12-15
 - 대상 공고: 2026-12 수집분 중 I/O 가상화 스택에 해당하는 본문 있는 공고 155건 (빅테크 144건, 국내 11건)
 - 원자료: [[amazon]] · [[nvidia]] · [[microsoft]] · [[google]] · [[openai]] (`deep/notes/career/bigtech-jd/`), 국내는 `deep/notes/career/npu-company-jd/`
+- 매일 진행: `deep/notes/career/amazon-prep/` ([[README]] 운영 방식, [[daily-log]] 기록)
 - 관련: [[stack-layers-kr-vs-bigtech]] (전체 36개 층 지도), [[tistory-career-roadmap]] (블로그·결과물 계획), [[curriculum-io-flow-1year]] (기초 커리큘럼), [[nvme-sriov-qemu-vs-kernel]], [[vssd-vs-vfio-user-sim]], [[15_spdk_vs_kernel_comparison]]
 
 ---
@@ -36,11 +37,11 @@
 | P1 | 6~8주 | KVM과 I/O 가상화 뼈대, Rust 시작 | VM exit 분석 문서, Rust 미니 VMM |
 | P2 | 8~10주 | 장치 가상화 4경로 비교, vfio-user NVMe | 4경로 측정 보고서, 직접 만든 vfio-user NVMe 장치 |
 | P3 | 6~8주 | NVMe-oF 백엔드, "미니 EBS", 장애 주입 | 원격 백엔드 구조와 복구 시간 보고서 |
-| P4 | P2부터 병행 | 업스트림 제출 | qemu-devel 패치 시리즈, 커널 RFC |
+| P4 | P2부터 병행 | 업스트림 제출 | 직접 다시 구현한 qemu-devel 패치, 커널 RFC |
 | P5 | 6~8주 | 지연 분해, 튜닝, 크래시 디버깅, 설계 문서 | 구간별 지연 분해 보고서, 영문 설계 문서 |
 | P6 | 선택 | SSD FW / 네트워크 / 카드 SW / 기밀 컴퓨팅 | 표적 층에 맞춘 추가 결과물 |
 
-가장 먼저 할 일 세 가지: **(1) P0 측정 틀 만들기, (2) QEMU NSSR 패치를 qemu-devel에 보낼 형태로 정리, (3) Rust로 KVM ioctl을 직접 불러 보는 미니 VMM 시작.**
+가장 먼저 할 일 세 가지: **(1) P0 측정 틀 만들기, (2) QEMU NSSR 에뮬레이션을 직접 다시 구현(QEMU는 AI 생성 코드를 받지 않는다, §6.6), (3) Rust로 KVM ioctl을 직접 불러 보는 미니 VMM 시작.**
 
 ---
 
@@ -500,7 +501,7 @@ Amazon 공고의 필수 요건은 거의 같은 틀이다. 다른 회사도 표�
 | 관측·추적(drgn, eBPF, ftrace, gdb) | 전 층 | telemetryd, drgn 스크립트, nvme-pcie-tracer | 3 | 3 |
 | 크래시 덤프·동시성 버그 분석 | N1 N4 | `notes/kernel/kdump-custom-kernel.md` | 1 | 2 |
 | Rust | N1 N2 N3 | 저장소에서 찾지 못함 | 0 | 2~3 |
-| 업스트림 제출 | N2 N4 N7 | 없음. QEMU 패치 2개는 로컬에만 있음 | 0 | 4 |
+| 업스트림 제출 | N2 N4 N7 | 없음. QEMU 패치 2개는 로컬에만 있고, AI 공동 작성이라 그대로는 QEMU에 낼 수 없음 | 0 | 4 |
 | 영문 설계 문서 | 전 층 | 한국어 설계 문서 다수 | 1 | 3 |
 | 임베디드 Linux, ARM64 부트 | N3 | 없음 | 0 | 선택 |
 | FTL·NAND | N5 | 없음 | 0 | 선택 |
@@ -644,10 +645,12 @@ Amazon 공고의 필수 요건은 거의 같은 틀이다. 다른 회사도 표�
 
 **목표.** 로컬에만 있는 결과물을 메일링리스트에 올린다. 표 4.3에서 "커널·하이퍼바이저 실무"를 대신할 수 있는 가장 가까운 증거다.
 
+**먼저 확인한 제약 (2026-12-15 추가).** QEMU 프로젝트는 AI가 생성했거나 거기서 파생된 것으로 보이는 기여를 거절한다(`qemu-debug/qemu-11.1.2/docs/devel/code-provenance.rst:288`). 로컬의 QEMU 패치 두 개는 커밋에 `Co-Authored-By: Claude`가 붙어 있어서 **그대로는 보낼 수 없다.** 리눅스 커널은 `Assisted-by:` 태그를 달고 사람이 `Signed-off-by`로 책임지는 조건으로 AI 도움을 받은 기여를 받는다(`qemu-debug/linux-7.2/Documentation/process/coding-assistants.rst`). SPDK 정책은 제출 전에 확인한다. 그래서 공개 증거로 쓸 코드는 직접 쓰고, Claude는 설명·리뷰·디버깅만 맡는다.
+
 **순서.** 작은 것부터 낸다.
 
-1. **QEMU NSSR 에뮬레이션**(`43e5e6baec`): 범위가 작고 스펙 근거가 분명하다. `scripts/checkpatch.pl`, 커밋 메시지, 테스트(qtest 또는 재현 절차)를 갖춰 qemu-devel과 hw/nvme 메인테이너에게 보낸다.
-2. **QEMU multi-PF SR-IOV**(`045e8fd98f`): 여러 패치로 쪼갠다. 리뷰가 길어질 수 있다.
+1. **QEMU NSSR 에뮬레이션**: 범위가 작고 스펙 근거가 분명하다. 기존 패치(`43e5e6baec`)를 정리하는 것이 아니라, upstream 기준의 새 브랜치에서 스펙을 보고 **직접 다시 구현**한다. `scripts/checkpatch.pl`, 커밋 메시지, 테스트(qtest 또는 재현 절차)를 갖춘다. 기존 AI 작성 패치를 본 뒤의 재구현을 "파생"으로 볼지는 메인테이너 판단이므로, 제출할 때 경위를 밝힌다.
+2. **QEMU multi-PF SR-IOV**: 같은 방식으로 직접 다시 구현하고 여러 패치로 쪼갠다. 리뷰가 길어질 수 있다.
 3. **커널**: 먼저 nvme나 block 쪽의 작은 수정(문서, 정리, 사소한 버그)으로 절차를 익힌다. 그다음 `sriov_configure` 구현을 RFC로 낸다([[nvme-sriov-qemu-vs-kernel]] §6의 갭 K1).
 4. **SPDK**: P2에서 vfio-user를 쓰다 발견한 문제나 문서 보완을 Gerrit에 올린다.
 
@@ -705,7 +708,7 @@ Amazon 공고의 필수 요건은 거의 같은 틀이다. 다른 회사도 표�
 
 | 시점 | 확인할 것 |
 |---|---|
-| 3개월 | 측정 틀이 돌아간다. VM exit 표가 있다. Rust 미니 VMM이 공개돼 있다. NSSR 패치 v1을 보냈다. |
+| 3개월 | 측정 틀이 돌아간다. VM exit 표가 있다. Rust 미니 VMM이 공개돼 있다. 직접 다시 구현한 NSSR 패치의 제출 여부를 정했다. |
 | 6개월 | 4경로 측정 보고서가 있다. 직접 만든 vfio-user NVMe에 리눅스 게스트가 붙는다. multi-PF SR-IOV 패치를 보냈다. |
 | 9개월 | 미니 EBS와 장애 주입 보고서가 있다. 지연 분해 보고서가 있다. 커널 쪽 패치를 하나 이상 보냈다. |
 | 12개월 | 영문 설계 문서가 있다. 선택 트랙 결과물이 하나 있다. 이력서의 각 줄이 측정값이나 링크로 뒷받침된다. |
