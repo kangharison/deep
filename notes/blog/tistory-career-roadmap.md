@@ -2,7 +2,7 @@
 
 - 작성: 2026-12-13
 - 블로그: https://kkikyul.tistory.com/ (2019~2022.11 기록, 약 100여 편)
-- 관련: [[curriculum-io-flow-1year]], [[12_e2e_boot_to_first_io]], [[nvme-sriov-qemu-vs-kernel]], [[15_spdk_vs_kernel_comparison]]
+- 관련: [[curriculum-io-flow-1year]], [[12_e2e_boot_to_first_io]], [[nvme-sriov-qemu-vs-kernel]], [[15_spdk_vs_kernel_comparison]], [[nitro-io-stack-jd-roadmap]] (표적 직무 JD 분석과 실습 로드맵)
 
 ---
 
