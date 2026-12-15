@@ -67,6 +67,7 @@
 - (Claude) 운영 방식과 이 기록 문서 작성.
 - (Claude) 작업 호스트 점검: VirtualBox VM, vCPU 4, 메모리 3.9 GB, `/dev/kvm` 없음, 디스크 여유 12 GB, fio·Rust 없음.
 - (Claude) QEMU의 AI 생성 코드 거절 정책 확인. 로드맵 §6.6을 여기에 맞게 고쳤다.
+- (Claude) Nitro I/O 경로 분석 문서 작성: [[nitro-io-path]] (`deep/analysis/io-virt/nitro-io-path.md`). 공개 자료로 확인한 것과 추론을 구분해 적었다. §9의 질문 7개는 사용자가 답해 볼 것.
 
 **증거.** 위 문서와 커밋.
 
