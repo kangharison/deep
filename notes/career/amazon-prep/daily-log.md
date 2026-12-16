@@ -85,3 +85,12 @@
 - 오늘: QEMU `hw/nvme/ctrl.c`의 리셋 경로를 **upstream `v11.1.2` 태그 기준**으로 직접 추적한다(40분). `nvme_mmio_write()` `:8667` → `nvme_write_bar()` `:8237` → `case NVME_REG_CC` `:8289` → `nvme_ctrl_reset()` `:8028`. NSSR 쓰기(`:8333`)와 NSSRO 지우기(`:8322`)가 지금 어떻게 처리되는지 확인한다. `qemu-dev` 브랜치의 같은 파일은 AI가 작성한 패치가 들어 있으므로 보지 않는다.
 - 오늘: upstream master에 NSSR 지원이 이미 들어갔는지 확인한다(10분).
 - 완료 기준: 호출 순서를 그림으로 그렸다. upstream 상태를 확인해 이 문서에 적었다.
+
+**한 일.**
+
+- (Claude, 17:01) 준비물 확인: `v11.1.2` 태그의 `hw/nvme/ctrl.c`·`nvme.h`, 호스트 쪽 커널 코드, SR-IOV 정리 문서가 모두 있다. NVMe 스펙 PDF는 로컬에 없다.
+- (Claude, 17:01) 로컬에 있는 `origin/master` 참조(`a19f59a72d`, 2026-10-16)를 읽기 전용으로 확인: NSSR은 아직 미지원이다(`hw/nvme/ctrl.c:8364`에서 `pci_nvme_ub_mmiowr_ssreset_unsupported` 트레이스만 남긴다). `v11.1.2` 이후 `hw/nvme/` 커밋 10개 중 서브시스템 리셋 관련은 없다. **이 참조는 두 달 전 것이다. `git fetch origin master`로 지금 상태를 다시 확인해야 한다.**
+
+**증거.** deep 저장소의 오늘 커밋 `87e1451`(오늘 계획). 다른 저장소에는 오늘 커밋이 없다(17:01 확인). 사용자 과제(이월 ①②, 리셋 경로 그림, upstream 확인)의 증거는 아직 없다.
+
+**막힌 곳.** KVM 없음(변동 없음). 오늘 과제에는 영향이 없다.
