@@ -123,3 +123,16 @@
 - KVM 없음(17:01 재확인: `/dev/kvm` 없음, vCPU 4, 메모리 3.9 GB, 디스크 여유 12 GB). 오늘 과제는 TCG로 가능하다. 새 빌드 디렉터리는 약 1.5 GB를 쓴다.
 - fio와 Rust는 여전히 없다. 오늘 과제에는 필요 없다.
 - `/home/harison/company/qemu` 주 작업 트리에 파일 삭제 11,480개가 스테이징돼 있다. 그 디렉터리에서 `git commit`을 하면 안 된다. fetch와 `worktree add`는 문제없다.
+
+### 2026-12-18 (금) — 4일차
+
+**계획.**
+
+- 상황: 12-17 저녁 확인(17:01) 이후 어느 저장소에도 커밋이 없다(06:01 확인). 12-15~12-17의 사용자 과제(장비 결정, NSSR 10줄, 리셋 경로 그림, upstream 확인, CAP 비트)가 모두 증거 없이 남아 있다. QEMU `origin/master`는 여전히 `a19f59a72d`이고 `qemu-debug/qemu-nssr`은 없다.
+- 이월 처리: 금요일은 면접 축(C·D)의 날이므로 그대로 둔다. 이월 과제 중 **0단계(fetch, 작업 트리, 빌드 걸기)만 오늘 세션 첫 5분에** 하고 뒤에서 돌려 둔다. 1~4단계(장비 결정, NSSR 10줄, 호출 그림, upstream 확인, CAP 비트)는 12-19(토)의 긴 세션으로 옮긴다. 그 결과 주차 계획의 토요일 과제(NSSR 쓰기 처리, NSSRO, checkpatch)는 2주차로 밀린다.
+- 0단계(5분): `git fetch origin master` → `origin/master`에서 작업 트리 `qemu-debug/qemu-nssr` 생성 → configure → 빌드를 뒤에서 돌린다.
+- 1단계(10분): 12-17 점심 질문 3개에 말로 답한다.
+- 2단계(45분, 축 C): [[interview-questions]] §4의 C3. C로 고정 용량 LRU 캐시를 직접 구현한다. 이중 연결 리스트(최근 사용 순서)와 해시 테이블(키 찾기)을 함께 써서 조회와 삽입이 모두 O(1)이어야 한다. 키는 64비트 정수(LBA라고 생각한다), 값은 포인터. 용량이 차면 가장 오래 안 쓴 항목을 내보낸다. 참고로 읽을 곳: `qemu-debug/linux-7.2/include/linux/list.h:175`(`list_add`), `:258`(`list_del`), `:327`(`list_move`), `:653`(`list_last_entry`), `include/linux/container_of.h:19`, `include/linux/hashtable.h:60`(`hash_add`), `:165`(`hash_for_each_possible`), 커널의 실제 LRU 목록 `mm/list_lru.c:223`(`list_lru_add`).
+- 3단계(40분, 축 D): [[interview-questions]] §5의 L1(Dive Deep). "겉으로 보인 원인과 실제 원인이 달랐던 문제를 끝까지 추적한 일"을 STAR 형식 영어 8~10문장으로 쓴다. 숫자를 최소 두 개 넣는다. 회사 기밀(제품명, 고객사, 미공개 수치)은 넣지 않는다.
+- 4단계(20분): 주간 정리. [[nitro-io-stack-jd-roadmap]] §5(`deep/notes/career/nitro-io-stack-jd-roadmap.md:480`)의 수준 표에서 이번 주에 바뀐 칸이 있는지 본다. 다음 주에 하루 2시간을 실제로 어느 시간대에 둘지 정한다.
+- 완료 기준: (a) LRU 캐시 코드가 `-Wall -Wextra -Werror`와 AddressSanitizer를 켠 채 컴파일되고, 직접 쓴 테스트(용량 초과 시 내보내기, 조회가 순서를 바꾸는지, 같은 키 덮어쓰기, 용량 1, 해제 뒤 누수 없음)를 통과한다. (b) Dive Deep 사례 영어 8~10문장이 파일로 있다. (c) QEMU 빌드가 걸려 있다.
