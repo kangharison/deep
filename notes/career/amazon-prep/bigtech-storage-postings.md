@@ -227,3 +227,140 @@ Amazon 서비스 층 공고가 본문에서 요구하는 것:
 | Microsoft | 서비스 | [Principal Technical Program Manager - Azure Storage Platforms](https://apply.careers.microsoft.com/careers/job/1970393557070719) | United States, Multiple Locations, Multi |  |
 | Microsoft | 서비스 | [Senior Software Engineer - Azure Storage](https://apply.careers.microsoft.com/careers/job/1970393557000673) | United States, Multiple Locations, Multi |  |
 | Microsoft | 기타 | [Research Intern - Gray Systems Lab (GSL)](https://apply.careers.microsoft.com/careers/job/1970393557045445) | United States, Washington, Redmond |  |
+
+## 9. Amazon 스토리지 공고 전체 — 83건
+
+제목으로 고른 것이다. 기술 직군 3개(소프트웨어, 하드웨어, 시스템·품질·보안)에서만 받았다. 제목에 팀 이름이 없는 공고는 빠질 수 있다.
+
+### Nitro SSD (자체 SSD) — 7건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Hardware Development Engineer - Storage, AWS Nitro SSD](https://www.amazon.jobs/en/jobs/10493502) | Cupertino, California, USA | 2026-08-05 |
+| [SSD Mfg NPI Product Engineer, Nitro SSD](https://www.amazon.jobs/en/jobs/10493501) | Cupertino, California, USA | 2026-08-05 |
+| [SSD Mfg NPI Product Engineer, Nitro SSD](https://www.amazon.jobs/en/jobs/10599156) | Cupertino, California, USA | 2026-11-09 |
+| [Software Development Engineer, Nitro SSD](https://www.amazon.jobs/en/jobs/10557129) | Cupertino, California, USA | 2026-09-22 |
+| [Software Development Engineer, Nitro SSD](https://www.amazon.jobs/en/jobs/10569355) | Cupertino, California, USA | 2026-10-05 |
+| [Sr. Manufacturing Engineer, Nitro SSD, AWS Nitro SSD](https://www.amazon.jobs/en/jobs/10600468) | Cupertino, California, USA | 2026-11-09 |
+| [Sr. Software Development Engineer, Nitro SSD](https://www.amazon.jobs/en/jobs/10396838) | Cupertino, California, USA | 2026-04-20 |
+
+### OEM SSD 팀 (외부 업체 SSD) — 2건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Hardware Dev Engineer, OEM Solid State Drives Team](https://www.amazon.jobs/en/jobs/10423860) | Cupertino, California, USA | 2026-05-19 |
+| [Sr Hardware Dev Engineer, OEM Solid State Drives Team](https://www.amazon.jobs/en/jobs/10371932) | Cupertino, California, USA | 2026-03-19 |
+
+### HDD 팀 (S3 드라이브) — 4건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Sr. HDD Hardware Engineer, S3 Storage Hardware, OEM Drives](https://www.amazon.jobs/en/jobs/10517481) | Denver, Colorado, USA | 2026-08-27 |
+| [Sr. HDD Hardware Engineer, S3 Storage Hardware, OEM Drives](https://www.amazon.jobs/en/jobs/10624892) | Denver, Colorado, USA | 2026-12-10 |
+| [Sr. Systems Development Engineer - Storage Systems Team, S3 Storage Systems Team](https://www.amazon.jobs/en/jobs/10424555) | Denver, Colorado, USA | 2026-05-19 |
+| [System Development Engineer II, S3 Storage Hardware, OEM Drives](https://www.amazon.jobs/en/jobs/10624890) | Denver, Colorado, USA | 2026-12-10 |
+
+### LibNVMe (Nitro 카드 NVMe 프런트엔드) — 2건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Software Development Engineer, Annapurna Labs - LibNVMe](https://www.amazon.jobs/en/jobs/10614043) | Cupertino, California, USA | 2026-11-25 |
+| [Sr. Software Development Engineer, Annapurna Labs - LibNVMe](https://www.amazon.jobs/en/jobs/10615061) | Cupertino, California, USA | 2026-11-26 |
+
+### EC2 Local Instance Store — 1건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Software Development Engineer, EC2 Nitro, EC2 Local Instance Store](https://www.amazon.jobs/en/jobs/10534987) | Santa Clara, California, USA | 2026-09-09 |
+
+### 스토리지 서버 하드웨어 — 9건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Cloud Hardware Development Engineer, Storage , AWS Hardware Engineering](https://www.amazon.jobs/en/jobs/10392012) | Denver, Colorado, USA | 2026-04-14 |
+| [Cloud Hardware Development Engineer, Storage , AWS Hardware Engineering, Hardware Engineering Services](https://www.amazon.jobs/en/jobs/10524438) | Denver, Colorado, USA | 2026-09-01 |
+| [Cloud Hardware Development Engineer, Storage , AWS Hardware Engineering, Hardware Engineering Services](https://www.amazon.jobs/en/jobs/10542521) | Denver, Colorado, USA | 2026-09-15 |
+| [Manager, Cloud Hardware Development, Storage and Specialized Servers](https://www.amazon.jobs/en/jobs/10617963) | Seattle, Washington, USA | 2026-12-02 |
+| [Senior Cloud Hardware Development Engineer, Cloud AI/ML/storage server teams](https://www.amazon.jobs/en/jobs/10394866) | Cupertino, California, USA | 2026-04-17 |
+| [Senior Cloud Hardware Development Engineer, Cloud AI/ML/storage server teams](https://www.amazon.jobs/en/jobs/10433281) | Seattle, Washington, USA | 2026-05-28 |
+| [Sr. Manufacturing HW Eng, AI/ML & Storage server development](https://www.amazon.jobs/en/jobs/10585539) | Seattle, Washington, USA | 2026-10-22 |
+| [Sr. Systems Development Engineer - Trusted Servers and Archival Storage Team, Trusted Servers/Archival Storage Team](https://www.amazon.jobs/en/jobs/3207919) | Denver, Colorado, USA | 2026-03-18 |
+| [Sr. Technical Program Manager - Storage, AWS Hardware Engineering](https://www.amazon.jobs/en/jobs/10567661) | Denver, Colorado, USA | 2026-10-02 |
+
+### EBS (블록 스토리지 서비스) — 18건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Senior Software Development Engineer, Elastic Block Storage, Server Durability Engine](https://www.amazon.jobs/en/jobs/10396356) | Tel Aviv-Yafo, Tel Aviv, ISR | 2026-04-20 |
+| [Senior Software Engineer - Deployment Infrastructure, EBS Server Agility](https://www.amazon.jobs/en/jobs/10443590) | Boston, Massachusetts, USA | 2026-06-09 |
+| [Senior Software Engineer - Developer Infrastructure, AWS EBS, EBS Server Agility](https://www.amazon.jobs/en/jobs/10443638) | Boston, Massachusetts, USA | 2026-06-09 |
+| [Senior Software Engineer, AWS Elastic Block Store (EBS) Performance](https://www.amazon.jobs/en/jobs/10454191) | Seattle, Washington, USA | 2026-06-19 |
+| [Software Dev Engineer II, EBS Placement](https://www.amazon.jobs/en/jobs/10403086) | Seattle, Washington, USA | 2026-04-24 |
+| [Software Dev Engineer II, EBS Placement](https://www.amazon.jobs/en/jobs/10433756) | Seattle, Washington, USA | 2026-05-28 |
+| [Software Development Engineer II, AWS EBS Backup Snapshot & Edge](https://www.amazon.jobs/en/jobs/10461800) | Bellevue, Washington, USA | 2026-06-29 |
+| [Software Development Engineer II, EBS Snapshots](https://www.amazon.jobs/en/jobs/10630424) | Seattle, Washington, USA | 2026-12-17 |
+| [Software Development Engineer II, Elastic Block Store (EBS), Elastic Block Store, Provisioning](https://www.amazon.jobs/en/jobs/10627138) | Seattle, Washington, USA | 2026-12-11 |
+| [Software Development Engineer, Elastic Block Storage (EBS), Capacity Optimization](https://www.amazon.jobs/en/jobs/10476399) | Boston, Massachusetts, USA | 2026-07-16 |
+| [Software Development Engineer, Elastic Block Store](https://www.amazon.jobs/en/jobs/10584623) | Vancouver, British Columbia, CAN | 2026-10-20 |
+| [Software Development Manager, AWS EBS Data Plane - Durability Engine](https://www.amazon.jobs/en/jobs/10468890) | Tel Aviv-Yafo, Tel Aviv, ISR | 2026-07-08 |
+| [Software Development Manager, AWS Elastic Block Store (EBS) Data Plane](https://www.amazon.jobs/en/jobs/10601716) | Seattle, Washington, USA | 2026-11-10 |
+| [Software Development Manager, EBS Server Agility](https://www.amazon.jobs/en/jobs/10577595) | Boston, Massachusetts, USA | 2026-10-13 |
+| [Software Engineer II - AWS Elastic Block Store (EBS) Performance,  AWS Elastic Block Store (EBS) Performance](https://www.amazon.jobs/en/jobs/10624153) | Seattle, Washington, USA | 2026-12-09 |
+| [Software Engineer II, AWS Elastic Block Store (EBS) Performance](https://www.amazon.jobs/en/jobs/10457529) | Seattle, Washington, USA | 2026-06-24 |
+| [Sr. Software Dev Engineer, EBS](https://www.amazon.jobs/en/jobs/10497690) | Boston, Massachusetts, USA | 2026-08-10 |
+| [Sr. Software Development Manager, EBS](https://www.amazon.jobs/en/jobs/10592295) | Boston, Massachusetts, USA | 2026-10-29 |
+
+### S3 (오브젝트 스토리지 서비스) — 28건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [SDM, S3 Console](https://www.amazon.jobs/en/jobs/10607714) | Vancouver, British Columbia, CAN | 2026-11-17 |
+| [Senior Software Development Engineer, S3 Storage Cells](https://www.amazon.jobs/en/jobs/10516064) | Seattle, Washington, USA | 2026-08-26 |
+| [Senior Software Development Manager, S3](https://www.amazon.jobs/en/jobs/10543784) | Vancouver, British Columbia, CAN | 2026-09-15 |
+| [Software Dev Engineer III, S3 ShardStore Application](https://www.amazon.jobs/en/jobs/10442635) | Vancouver, British Columbia, CAN | 2026-06-08 |
+| [Software Development Engineer, AWS Simple Storage Service, S3](https://www.amazon.jobs/en/jobs/10626449) | Seattle, Washington, USA | 2026-12-10 |
+| [Software Development Engineer, S3 Buckets](https://www.amazon.jobs/en/jobs/10533654) | Seattle, Washington, USA | 2026-09-09 |
+| [Software Development Engineer, S3 Index Control Plane](https://www.amazon.jobs/en/jobs/10482904) | Vancouver, British Columbia, CAN | 2026-07-23 |
+| [Software Development Engineer, S3 Index Control Plane](https://www.amazon.jobs/en/jobs/10496234) | Vancouver, British Columbia, CAN | 2026-08-07 |
+| [Software Development Engineer, S3 Index Control Plane](https://www.amazon.jobs/en/jobs/10497180) | Vancouver, British Columbia, CAN | 2026-08-10 |
+| [Software Development Engineer, S3 Keystone](https://www.amazon.jobs/en/jobs/10471636) | Seattle, Washington, USA | 2026-07-10 |
+| [Software Development Engineer, S3 Repair](https://www.amazon.jobs/en/jobs/10560690) | Seattle, Washington, USA | 2026-09-25 |
+| [Software Development Engineer, S3 Repair](https://www.amazon.jobs/en/jobs/10629008) | Seattle, Washington, USA | 2026-12-15 |
+| [Software Development Engineer, S3 Storage Cells](https://www.amazon.jobs/en/jobs/10516065) | Seattle, Washington, USA | 2026-08-26 |
+| [Software Development Manager (SDM), Amazon S3](https://www.amazon.jobs/en/jobs/10573499) | Seattle, Washington, USA | 2026-10-08 |
+| [Software Development Manager , S3 Compute](https://www.amazon.jobs/en/jobs/10452898) | Cambridge, England, GBR | 2026-06-18 |
+| [Software Development Manager, AWS S3 Tables](https://www.amazon.jobs/en/jobs/10553535) | Seattle, Washington, USA | 2026-09-18 |
+| [Software Development Manager, AWS S3 Tables](https://www.amazon.jobs/en/jobs/10553536) | Cambridge, England, GBR | 2026-09-18 |
+| [Software Development Manager, Amazon S3](https://www.amazon.jobs/en/jobs/10408254) | Seattle, Washington, USA | 2026-04-30 |
+| [Software Development Manager, Amazon Simple Storage Service, S3 Express](https://www.amazon.jobs/en/jobs/10586568) | Seattle, Washington, USA | 2026-10-27 |
+| [Software Development Manager, S3](https://www.amazon.jobs/en/jobs/10560402) | Seattle, Washington, USA | 2026-09-25 |
+| [Software Development Manager, S3](https://www.amazon.jobs/en/jobs/10573788) | Herndon, Virginia, USA | 2026-10-08 |
+| [Software Development Manager, S3 Capacity Planning & Execution, S3 Capacity Management (Praxis)](https://www.amazon.jobs/en/jobs/10611462) | Seattle, Washington, USA | 2026-11-25 |
+| [Software Development Manager, S3 Index](https://www.amazon.jobs/en/jobs/10597222) | Vancouver, British Columbia, CAN | 2026-11-04 |
+| [Software Development Manager, S3 Storage](https://www.amazon.jobs/en/jobs/10598795) | Vancouver, British Columbia, CAN | 2026-11-09 |
+| [Software Engineer, S3 Discovery](https://www.amazon.jobs/en/jobs/10556682) | Vancouver, British Columbia, CAN | 2026-09-22 |
+| [Sr. Manufacturing Product Engineer, NPI, S3 Storage Platforms](https://www.amazon.jobs/en/jobs/10600438) | Denver, Colorado, USA | 2026-11-18 |
+| [Sr. Software Development Engineer, S3, Simple Storage Service (S3)](https://www.amazon.jobs/en/jobs/10583243) | Arlington, Virginia, USA | 2026-10-19 |
+| [Systems Development Engineer, S3](https://www.amazon.jobs/en/jobs/10420262) | Herndon, Virginia, USA | 2026-05-14 |
+
+### FSx·EFS·Glacier — 4건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Software Dev Engineer - AWS Glacier](https://www.amazon.jobs/en/jobs/10607741) | Seattle, Washington, USA | 2026-11-18 |
+| [Software Development Manager, Amazon FSx for NetApp ONTAP](https://www.amazon.jobs/en/jobs/10628438) | New York, New York, USA | 2026-12-14 |
+| [Software Development Manager, Amazon FSx for Windows](https://www.amazon.jobs/en/jobs/3169079) | Boston, Massachusetts, USA | 2026-01-28 |
+| [Sr. Product Mgr – Technical External Services, Amazon FSx](https://www.amazon.jobs/en/jobs/10616702) | New York, New York, USA | 2026-11-30 |
+
+### 기타 스토리지 소프트웨어 — 8건
+
+| 공고 | 근무지 | 게시일 |
+|---|---|---|
+| [Principal Engineer, Storage/Performance](https://www.amazon.jobs/en/jobs/3067445) | Seattle, Washington, USA | 2025-08-27 |
+| [Principal, Senior, Distinguished Engineer, AWS Foundational Data & Storage Services, AWS Foundational Data & Storage Services](https://www.amazon.jobs/en/jobs/10577071) | Seattle, Washington, USA | 2026-10-13 |
+| [Principal, Senior, Distinguished Engineer, AWS Foundational Data & Storage Services, AWS Foundational Data & Storage Services](https://www.amazon.jobs/en/jobs/10592759) | Vancouver, British Columbia, CAN | 2026-10-29 |
+| [Senior Software Development Engineer, Transactional Data Storage](https://www.amazon.jobs/en/jobs/10554410) | Dublin, IRL | 2026-09-21 |
+| [Software Development Engineer — Storage](https://www.amazon.jobs/en/jobs/10440288) | Austin, Texas, USA | 2026-06-04 |
+| [Software Development Engineer — Storage](https://www.amazon.jobs/en/jobs/10554947) | Austin, Texas, USA | 2026-09-21 |
+| [Software Development Engineer, DynamoDB Storage](https://www.amazon.jobs/en/jobs/10440556) | Seattle, Washington, USA | 2026-06-05 |
+| [Software Development Engineer, DynamoDB Storage](https://www.amazon.jobs/en/jobs/10440557) | Seattle, Washington, USA | 2026-06-05 |
