@@ -4,7 +4,7 @@
 - 목표: **Amazon의 Nitro I/O 스택 직무로 이직** (1순위 LibNVMe, 다음으로 Nitro Card·EC2 Nitro SDE)
 - 계획의 근거: [[nitro-io-stack-jd-roadmap]] (JD 분석, 갭, P0~P6 로드맵)
 - 매일 기록: [[daily-log]]
-- 관련: [[tistory-career-roadmap]] (블로그·결과물), [[stack-layers-kr-vs-bigtech]], [[interview-questions]] (면접 질문 모음), [[amazon-posting-structure]] (공고 구조 집계), [[bigtech-posting-structure]] (빅테크 5곳 비교), [[bigtech-linux-system-postings]] (리눅스 시스템 공고 목록)
+- 관련: [[tistory-career-roadmap]] (블로그·결과물), [[stack-layers-kr-vs-bigtech]], [[interview-questions]] (면접 질문 모음), [[amazon-posting-structure]] (공고 구조 집계), [[bigtech-posting-structure]] (빅테크 5곳 비교), [[bigtech-linux-system-postings]] (리눅스 시스템 공고 목록), [[bigtech-storage-postings]] (스토리지 공고 분석)
 
 ---
 
