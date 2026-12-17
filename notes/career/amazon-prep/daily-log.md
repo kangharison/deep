@@ -106,3 +106,20 @@
 - 3단계(10분, 이월): fetch한 master에 NSSR 지원이 들어갔는지 확인해 한 줄로 적는다.
 - 4단계(40분, 오늘): 빌드가 끝나면 손대지 않은 master로 게스트를 띄워 `nvme subsystem-reset`이 거절되는 것을 먼저 재현한다. 그다음 속성 하나와 CAP.NSSRS 비트를 직접 구현한다. 볼 곳: `nvme_props[]` `:9777`, `nvme_init_ctrl()`의 CAP 설정 `:9397`~`:9404`, 매크로 `include/block/nvme.h:131`.
 - 완료 기준: (a) 장비 결정 한 줄, NSSR 10줄, 호출 그림, upstream 상태가 기록돼 있다. (b) 새 브랜치가 빌드된다. (c) 게스트에서 속성을 켜면 CAP.NSSRS가 1로 보이고, 끄면 0이다.
+
+**한 일.**
+
+- (Claude) 면접 질문 모음 작성: [[interview-questions]], 커밋 `61608ad`.
+- (Claude) Amazon 공고 구조 집계: [[amazon-posting-structure]], 커밋 `6846665`.
+- (Claude) 빅테크 5곳 공고 비교와 리눅스 시스템 공고 목록: [[bigtech-posting-structure]], [[bigtech-linux-system-postings]], 커밋 `74bd851`.
+- (Claude) 스토리지 공고 분석과 Amazon 스토리지 공고 83건 목록: [[bigtech-storage-postings]], 커밋 `4ed2a63`, `a6d134c`.
+- (Claude, 17:01) 준비물 확인. 게스트 커널(`qemu-debug/linux-7.2/arch/x86/boot/bzImage`), `nvme` 도구가 든 initramfs(`qemu-debug/irfs.cpio.gz`), ninja·meson·gcc가 있다. 새 작업 트리 `qemu-debug/qemu-nssr`은 아직 없다. NVMe 스펙 PDF는 로컬에 없다.
+- (Claude, 17:01) upstream 위치 확인(`git ls-remote`, 읽기 전용): 원격 `master`는 `7d4a0db378`이고 로컬 `origin/master`는 `a19f59a72d`(2026-10-16)에 머물러 있다. 원격이 앞서 있으며 그 커밋은 로컬에 없다. **`git fetch origin master`는 아직 실행되지 않았다.** 새 master에 NSSR 지원이 들어갔는지는 fetch한 뒤에야 확인할 수 있다.
+
+**증거.** deep 저장소의 오늘 커밋 6개: `f8275ec`(오늘 계획), `61608ad`, `6846665`, `74bd851`, `4ed2a63`, `a6d134c`. 다른 저장소(qemu, qemu-debug/qemu-11.1.2, qemu-debug/linux-7.2, spdk-study, linux-study, telemetryd, fio-study)에는 오늘 커밋이 없다(17:01 확인). 사용자 과제(0~4단계)의 증거는 아직 없다. 오늘 Claude가 한 일은 모두 공고 조사이고, 로드맵의 구현 과제는 진행되지 않았다.
+
+**막힌 곳.**
+
+- KVM 없음(17:01 재확인: `/dev/kvm` 없음, vCPU 4, 메모리 3.9 GB, 디스크 여유 12 GB). 오늘 과제는 TCG로 가능하다. 새 빌드 디렉터리는 약 1.5 GB를 쓴다.
+- fio와 Rust는 여전히 없다. 오늘 과제에는 필요 없다.
+- `/home/harison/company/qemu` 주 작업 트리에 파일 삭제 11,480개가 스테이징돼 있다. 그 디렉터리에서 `git commit`을 하면 안 된다. fetch와 `worktree add`는 문제없다.
